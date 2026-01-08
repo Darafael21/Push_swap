@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chunk_sort.c                                       :+:      :+:    :+:   */
+/*   bucketsort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: darafael <darafael@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,113 +12,113 @@
 
 #include "push_swap.h"
 
-static int	pos_of_max(t_node *s)
+static int	posmax(t_node *s)
 {
 	int	pos;
 	int	i;
-	int	maxv;
+	int	maxidx;
 
 	if (!s)
 		return (-1);
-	maxv = s->idx;
+	maxidx = s->index;
 	pos = 0;
 	i = 0;
 	while (s)
 	{
-		if (s->idx > maxv)
+		if (s->index > maxidx)
 		{
-			maxv = s->idx;
+			maxidx = s->index;
 			pos = i;
 		}
 		s = s->next;
-		i = i + 1;
+		i++;
 	}
 	return (pos);
 }
 
-static void	rotate_b_to_top(t_node **b, int pos)
+static void	rotateb(t_node **b, int pos)
 {
-	int	sz;
+	int	size;
 	int	i;
 
-	sz = ps_size(*b);
-	if (pos <= sz / 2)
+	size = lstsize(*b);
+	if (pos <= size / 2)
 	{
 		i = 0;
 		while (i < pos)
 		{
 			rb(b);
-			i = i + 1;
+			i++;
 		}
 	}
 	else
 	{
 		i = 0;
-		while (i < (sz - pos))
+		while (i < (size - pos))
 		{
 			rrb(b);
-			i = i + 1;
+			i++;
 		}
 	}
 }
 
-static void	push_chunks(t_node **a, t_node **b, int chunk)
+static void	pushbucket(t_node **a, t_node **b, int bucket)
 {
 	int		n;
 	int		i;
 	int		target;
 
-	n = ps_size(*a);
+	n = lstsize(*a);
 	i = 0;
-	target = chunk;
+	target = bucket;
 	while (*a)
 	{
-		if ((*a)->idx < i)
+		if ((*a)->index < i)
 		{
 			pb(a, b);
 			rb(b);
-			i = i + 1;
+			i++;
 		}
-		else if ((*a)->idx < i + chunk)
+		else if ((*a)->index < i + bucket)
 		{
 			pb(a, b);
-			i = i + 1;
+			i++;
 		}
 		else
 			ra(a);
 		if (i >= target && target < n)
-			target = target + chunk;
+			target = target + bucket;
 	}
 }
 
-static void	pull_back_desc(t_node **a, t_node **b)
+static void	pullback(t_node **a, t_node **b)
 {
 	int	pos;
 
 	while (*b)
 	{
-		pos = pos_of_max(*b);
+		pos = posmax(*b);
 		if (pos < 0)
 			break ;
-		rotate_b_to_top(b, pos);
+		rotateb(b, pos);
 		pa(a, b);
 	}
 }
 
-void	chunk_sort(t_node **a, t_node **b)
+void	bucketsort(t_node **a, t_node **b)
 {
 	int	n;
-	int	chunk;
+	int	bucket;
 
-	n = ps_size(*a);
-	if (ps_is_sorted(*a))
+	n = lstsize(*a);
+	if (issorted(*a))
 		return ;
-	if (n <= 5)
-		chunk = 2;
+	if (n <= 6)
+		bucket = 2;
 	else if (n <= 150)
-		chunk = 18;
+		bucket = 20;
 	else
-		chunk = 38;
-	push_chunks(a, b, chunk);
-	pull_back_desc(a, b);
+		bucket = 40;
+	pushbucket(a, b, bucket);
+	pullback(a, b);
 }

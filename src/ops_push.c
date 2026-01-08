@@ -1,46 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_ops_swap.c                                   :+:      :+:    :+:   */
+/*   stack_ops_push.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: darafael <darafael@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/26 11:16:43 by darafael          #+#    #+#             */
-/*   Updated: 2025/11/26 11:31:34 by darafael         ###   ########.fr       */
+/*   Created: 2025/11/26 11:16:36 by darafael          #+#    #+#             */
+/*   Updated: 2026/01/08 11:20:21 by darafael         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	do_swap(t_node **s)
+static void	opspush(t_node **dst, t_node **src)
 {
-	t_node	*a;
-	t_node	*b;
+	t_node	*tmp;
 
-	if (!s || !*s || !(*s)->next)
+	if (!src || !*src)
 		return ;
-	a = *s;
-	b = a->next;
-	a->next = b->next;
-	b->next = a;
-	*s = b;
+	tmp = (*src)->next;
+	(*src)->next = *dst;
+	*dst = *src;
+	*src = tmp;
 }
 
-void	sa(t_node **a)
+void	pa(t_node **a, t_node **b)
 {
-	do_swap(a);
-	ps_puts(1, "sa\n");
+	opspush(a, b);
+	ftputchar(1, "pa\n");
 }
 
-void	sb(t_node **b)
+void	pb(t_node **a, t_node **b)
 {
-	do_swap(b);
-	ps_puts(1, "sb\n");
-}
-
-void	ss(t_node **a, t_node **b)
-{
-	do_swap(a);
-	do_swap(b);
-	ps_puts(1, "ss\n");
+	opspush(b, a);
+	ftputchar(1, "pb\n");
 }

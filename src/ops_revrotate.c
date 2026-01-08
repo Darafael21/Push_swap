@@ -1,48 +1,51 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_ops_rotate.c                                 :+:      :+:    :+:   */
+/*   ops_revrotate.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: darafael <darafael@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/26 11:16:41 by darafael          #+#    #+#             */
-/*   Updated: 2025/11/26 11:31:38 by darafael         ###   ########.fr       */
+/*   Created: 2025/11/26 11:16:39 by darafael          #+#    #+#             */
+/*   Updated: 2026/01/08 11:33:45 by darafael         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	do_rotate(t_node **s)
+static void	opsrevrotate(t_node **s)
 {
-	t_node	*head;
-	t_node	*tail;
+	t_node	*beforend;
+	t_node	*end;
 
 	if (!s || !*s || !(*s)->next)
 		return ;
-	head = *s;
-	tail = *s;
-	while (tail->next)
-		tail = tail->next;
-	*s = head->next;
-	head->next = NULL;
-	tail->next = head;
+	beforend = NULL;
+	end = *s;
+	while (end->next)
+	{
+		beforend = end;
+		end = end->next;
+	}
+	beforend->next = NULL;
+	end->next = *s;
+	*s = end;
 }
 
-void	ra(t_node **a)
+void	rra(t_node **a)
 {
-	do_rotate(a);
-	ps_puts(1, "ra\n");
+	opsrevrotate(a);
+	ftputchar(1, "rra\n");
 }
 
-void	rb(t_node **b)
+void	rrb(t_node **b)
 {
-	do_rotate(b);
-	ps_puts(1, "rb\n");
+	opsrevrotate(b);
+	ftputchar(1, "rrb\n");
 }
 
-void	rr(t_node **a, t_node **b)
+void	rrr(t_node **a, t_node **b)
 {
-	do_rotate(a);
-	do_rotate(b);
-	ps_puts(1, "rr\n");
+	opsrevrotate(a);
+	opsrevrotate(b);
+	ftputchar(1, "rrr\n");
 }

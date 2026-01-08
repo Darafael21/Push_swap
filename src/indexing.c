@@ -6,13 +6,13 @@
 /*   By: darafael <darafael@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 11:16:17 by darafael          #+#    #+#             */
-/*   Updated: 2025/11/26 11:32:10 by darafael         ###   ########.fr       */
+/*   Updated: 2026/01/08 14:16:31 by darafael         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	*to_array(t_node *a, int n)
+static int	*array(t_node *a, int n)
 {
 	int		*i;
 	int		k;
@@ -25,69 +25,69 @@ static int	*to_array(t_node *a, int n)
 	{
 		i[k] = a->val;
 		a = a->next;
-		k = k + 1;
+		k++;
 	}
 	return (i);
 }
 
-static void	arr_insert_sort(int *arr, int n)
+static void	insertionsort(int *arr, int n)
 {
 	int	i;
 	int	j;
-	int	key;
+	int	k;
 
 	i = 1;
 	while (i < n)
 	{
-		key = arr[i];
+		k = arr[i];
 		j = i - 1;
-		while (j >= 0 && arr[j] > key)
+		while (j >= 0 && arr[j] > k)
 		{
 			arr[j + 1] = arr[j];
-			j = j - 1;
+			j--;
 		}
-		arr[j + 1] = key;
-		i = i + 1;
+		arr[j + 1] = k;
+		i++;
 	}
 }
 
-static int	find_index(int *arr, int n, int v)
+static int	findidx(int *arr, int n, int v)
 {
-	int		lo;
-	int		hi;
+	int		low;
+	int		high;
 	int		mid;
 
-	lo = 0;
-	hi = n - 1;
-	while (lo <= hi)
+	low = 0;
+	high = n - 1;
+	while (low <= high)
 	{
-		mid = (lo + hi) / 2;
+		mid = (low + high) / 2;
 		if (arr[mid] == v)
 			return (mid);
 		if (arr[mid] < v)
-			lo = mid + 1;
+			low = mid + 1;
 		else
-			hi = mid - 1;
+			high = mid - 1;
 	}
 	return (-1);
 }
 
-int	build_indices(t_node *a)
+int	buildidx(t_node *a)
 {
 	int		n;
 	int		*k;
 	t_node	*cur;
 
-	n = ps_size(a);
-	k = to_array(a, n);
+	n = lstsize(a);
+	k = array(a, n);
 	if (!k)
 		return (0);
-	arr_insert_sort(k, n);
+	insertionsort(k, n);
 	cur = a;
 	while (cur)
 	{
-		cur->idx = find_index(k, n, cur->val);
-		if (cur->idx < 0)
+		cur->index = findidx(k, n, cur->val);
+		if (cur->index < 0)
 		{
 			free(k);
 			return (0);

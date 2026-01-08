@@ -12,23 +12,23 @@
 
 #include "push_swap.h"
 
-int	is_digit(char c)
+int	issdigit(char c)
 {
 	return (c >= '0' && c <= '9');
 }
 
-int	is_ws(char c)
+int	ispaces(char c)
 {
 	return (c == ' ' || c == '\t' || c == '\n' || c == '\r');
 }
 
-int	parse_sign(const char **sp, long *neg)
+int	parsesign(const char **sp, long *neg)
 {
 	if (**sp == '+' || **sp == '-')
 	{
 		if (**sp == '-')
 			*neg = -1;
-		*sp = *sp + 1;
+		(*sp)++;
 	}
 	return (1);
 }

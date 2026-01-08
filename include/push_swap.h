@@ -6,7 +6,7 @@
 /*   By: darafael <darafael@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 11:16:57 by darafael          #+#    #+#             */
-/*   Updated: 2025/12/29 16:32:22 by darafael         ###   ########.fr       */
+/*   Updated: 2026/01/08 17:38:46 by darafael         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,26 +20,26 @@
 typedef struct s_node
 {
 	int				val;
-	int				idx;
+	int				index;
 	struct s_node	*next;
 }	t_node;
 
-t_node	*ps_new(int v);
-void	ps_clear(t_node **s);
-int		ps_size(t_node *s);
+t_node	*lstnew(int v);
+void	lstclear(t_node **s);
+int		lstsize(t_node *s);
 
-void	ps_puts(int fd, const char *s);
+void	ftputchar(int fd, const char *s);
 
-int		ps_is_sorted(t_node *a);
+int		issorted(t_node *a);
 
-int		parse_argv(int ac, char **av, t_node **a);
-int		str_to_int(const char *s, int *out);
-char	**ps_split_ws(const char *s);
-void	free_split(char **arr);
+int		parseargv(int ac, char **av, t_node **a);
+int		ftatoi(const char *s, int *out);
+char	**ftsplit(const char *s);
+void	freesplit(char **arr);
 
-int		is_digit(char c);
-int		is_ws(char c);
-int		parse_sign(const char **sp, long *neg);
+int		issdigit(char c);
+int		ispaces(char c);
+int		parsesign(const char **sp, long *neg);
 
 void	sa(t_node **a);
 void	sb(t_node **b);
@@ -56,8 +56,11 @@ void	rra(t_node **a);
 void	rrb(t_node **b);
 void	rrr(t_node **a, t_node **b);
 
-int		build_indices(t_node *a);
+int		buildidx(t_node *a);
 
-void	chunk_sort(t_node **a, t_node **b);
+void	bucketsort(t_node **a, t_node **b);
+
+void	sort_3(t_node **a);
+void	sort_5(t_node **a, t_node **b);
 
 #endif

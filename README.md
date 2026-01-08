@@ -33,6 +33,10 @@ For these operations between stacks we use:
 
 **rrr :** rra and rrb at the same time.
 
+The operations I used in this project were **pb** **pa** **ra** **rb** **rrb** **sa**.
+
+**sb** **ss** **rra** **rr** **rrr** were not used in the algorithm as I did not find them optimal in my approach. I wrote the code required for these operations anyway.
+
 **INSTRUCTIONS**
 
 The program should efficiently use only the operations listed above,
@@ -47,7 +51,10 @@ using this checker we can do commands like:
 
 ARG="4 67 3 87 23" ./push_swap $ARG | ./checker_linux $ARG
 
-ARG=$(seq 0 499 | sort -R | tr '\n' ' ') ./push_swap $ARG | wc -l
+ARG=$(seq 0 499 | sort -R | tr '\n' ' '); ./push_swap $ARG | wc -l
+
+ARG=$(shuf -i 0-499 -n 500 | tr '\n' ' ')
+./push_swap $ARG | wc -l
 
 This command gives the number of operations for 500 numbers.
 
@@ -61,12 +68,18 @@ This command tests 10 times the program against the checker to see if it passes 
 
 **RESOURCES**
 
-I tried different algorithms (like Radix) but settled on Chunk sort.
-Radix would be better on a project with bigger benchmarks (or this one with the appropriate changes), 
-however the Chunk sort method proved better to me for this project.
-I also used AI (ChatGPT) to study the concepts, gain knowledge of new commands on how to test the program,
-and explain what algorithm should be the best for my project.
+I tried different algorithms (like Radix) but settled on a modified index based Bucket sort.
+Radix would be better on a project with bigger benchmarks (or this one with the appropriate changes), however the Bucket sort method proved better to me for this project.
+I also used AI (ChatGPT) to study the concepts, gain knowledge of new commands on how to test the program and explain what algorithm should be the best for my project. It also taught me new algorithms like Insertion sort and Binary search.
 
 https://en.wikipedia.org/wiki/Analysis_of_algorithms
 
 https://en.wikipedia.org/wiki/Stack_(abstract_data_type)
+
+https://en.wikipedia.org/wiki/Insertion_sort
+
+https://en.wikipedia.org/wiki/Binary_search
+
+https://en.wikipedia.org/wiki/Sorting_algorithm
+
+https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a

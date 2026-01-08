@@ -6,13 +6,13 @@
 /*   By: darafael <darafael@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 11:16:09 by darafael          #+#    #+#             */
-/*   Updated: 2025/11/26 11:32:20 by darafael         ###   ########.fr       */
+/*   Updated: 2026/01/08 12:36:00 by darafael         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ps_is_sorted(t_node *a)
+int	issorted(t_node *a)
 {
 	while (a && a->next)
 	{

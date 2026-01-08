@@ -6,26 +6,26 @@
 /*   By: darafael <darafael@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/26 11:16:47 by darafael          #+#    #+#             */
-/*   Updated: 2025/11/26 11:31:26 by darafael         ###   ########.fr       */
+/*   Updated: 2026/01/08 11:02:36 by darafael         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_node	*ps_new(int v)
+t_node	*lstnew(int i)
 {
 	t_node	*n;
 
 	n = (t_node *)malloc(sizeof(t_node));
 	if (!n)
 		return (NULL);
-	n->val = v;
-	n->idx = -1;
+	n->val = i;
+	n->index = -1;
 	n->next = NULL;
 	return (n);
 }
 
-void	ps_clear(t_node **s)
+void	lstclear(t_node **s)
 {
 	t_node	*tmp;
 
@@ -37,20 +37,20 @@ void	ps_clear(t_node **s)
 	}
 }
 
-int	ps_size(t_node *s)
+int	lstsize(t_node *s)
 {
-	int	sz;
+	int	i;
 
-	sz = 0;
+	i = 0;
 	while (s)
 	{
-		sz++;
+		i++;
 		s = s->next;
 	}
-	return (sz);
+	return (i);
 }
 
-void	ps_puts(int fd, const char *s)
+void	ftputchar(int fd, const char *s)
 {
 	size_t	len;
 
